@@ -5,6 +5,8 @@ from django.contrib.auth.forms import UserCreationForm
 from django.urls import include, path, reverse_lazy
 from django.views.generic import CreateView
 
+from blog.views import SafePasswordResetConfirmView
+
 
 handler404 = 'pages.views.page_not_found'
 handler500 = 'pages.views.server_error'
@@ -19,6 +21,11 @@ urlpatterns = [
             success_url=reverse_lazy('login'),
         ),
         name='registration',
+    ),
+    path(
+        'auth/reset/<uidb64>/<token>/',
+        SafePasswordResetConfirmView.as_view(),
+        name='password_reset_confirm',
     ),
     path('auth/', include('django.contrib.auth.urls')),
     path('pages/', include('pages.urls', namespace='pages')),

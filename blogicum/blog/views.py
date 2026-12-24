@@ -1,4 +1,5 @@
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.views import PasswordResetConfirmView
 from django.core.paginator import Paginator
 from django.db.models import Count
 from django.shortcuts import get_object_or_404, redirect, render
@@ -7,6 +8,19 @@ from django.utils.timezone import now
 from core.constants import POSTS_BY_PAGE
 from .forms import CommentForm, PostForm, ProfileForm
 from .models import Category, Comment, Post, User
+
+
+class SafePasswordResetConfirmView(PasswordResetConfirmView):
+    """По недействительной ссылке предлагает запросить новую.
+
+    Django в этом случае не передаёт в шаблон форму,
+    и без перенаправления страница падает с ошибкой 500.
+    """
+
+    def render_to_response(self, context, **response_kwargs):
+        if not context['validlink']:
+            return redirect('password_reset')
+        return super().render_to_response(context, **response_kwargs)
 
 
 def filter_published(posts):
