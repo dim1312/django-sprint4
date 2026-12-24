@@ -18,8 +18,8 @@ Python 3.12, Django 5.1.1, SQLite, Bootstrap 5.
 ## Запуск
 
 ```bash
-python3.12 -m venv venv            # Windows: py -3.12 -m venv venv
-source venv/bin/activate           # Windows (Git Bash): source venv/Scripts/activate
+python -m venv venv            # Windows: py -3.12 -m venv venv
+venv/Scripts/activate          # Активация окружения
 python -m pip install -r requirements.txt
 python blogicum/manage.py migrate
 python blogicum/manage.py loaddata db.json   # по желанию: тестовые данные
